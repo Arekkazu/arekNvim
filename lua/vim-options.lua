@@ -31,3 +31,9 @@ vim.keymap.set("n", "V", function()
     vim.api.nvim_win_close(0, false) -- Or you can press "q" in the floating window
   end
 end, { desc = "[t] Toggle diagnostic floating window" })
+
+vim.keymap.set("n", '<leader>i',
+  function()
+    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({0}),{0})
+end
+)
